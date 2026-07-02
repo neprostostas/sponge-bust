@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sponge Bust</title>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- SEO -->
+  <meta name="keywords" content="sponge bust, block puzzle, block blast, puzzle game, spongebob game, bikini bottom, browser game, drag and drop puzzle, clear lines, combo score, ITLEO Academy">
+
+  <meta name="description" content="Sponge Bust — an interactive Block Blast-style puzzle game set in Bikini Bottom. Place pieces on an 8×8 board, clear lines, build combos, and set a high score before time runs out.">
+
+  <meta name="author" content="Liubomyr Kinash">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="en">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sponge Bust">
+  <meta property="og:description" content="Sponge Bust — a Bikini Bottom puzzle game: place pieces, clear lines, build combos, and chase your best score.">
+
+  <meta property="og:url" content="https://sponge-bust.netlify.app">
+  <meta property="og:site_name" content="Sponge Bust">
+  <meta property="og:image" content="https://res.cloudinary.com/lr/image/upload/og-image-sponge-bust.png">
+  <meta property="og:image:alt" content="Sponge Bust — preview">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sponge Bust">
+  <meta name="twitter:description" content="Sponge Bust — an interactive Bikini Bottom puzzle game: Block Blast gameplay, combos, timer, and high scores.">
+
+  <meta name="twitter:image" content="https://res.cloudinary.com/lr/image/upload/og-image-sponge-bust.png">
+  <meta name="twitter:image:alt" content="Sponge Bust — preview">
+
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#4A9EBD">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+  <link rel="manifest" href="favicons/site.webmanifest">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <p class="project-meta">
+    <span class="project-meta__label">Project 3</span>
+    <span class="project-meta__academy">ITLEO Academy</span>
+  </p>
+
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="light-rays"></div>
+    <div class="bubbles">
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+      <span class="bubble"></span>
+    </div>
+    <div class="seaweed seaweed-left"></div>
+    <div class="seaweed seaweed-right"></div>
+    <div class="coral coral-left"></div>
+    <div class="coral coral-right"></div>
+    <div class="sand-floor"></div>
+    <img src="images/bob-house.avif" class="deco-char deco-house" alt="" aria-hidden="true">
+    <img src="images/sponge-bob.avif" class="deco-char deco-sponge" alt="" aria-hidden="true">
+    <img src="images/patrick-house.avif" class="deco-char deco-patrick-house" alt="" aria-hidden="true">
+    <img src="images/patrick.avif" class="deco-char deco-patrick" alt="" aria-hidden="true">
+  </div>
+
+  <main class="game-wrapper">
+    <div class="game-container">
+
+      <header class="game-header">
+        <h1 class="logo">Sponge Bust</h1>
+        <div class="score-panel">
+          <div class="score-box">
+            <span class="score-label">Score</span>
+            <span class="score-value" id="scoreDisplay">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label">Best</span>
+            <span class="score-value" id="bestScoreDisplay">0</span>
+          </div>
+          <div class="score-box score-box--timer">
+            <span class="score-label">Time</span>
+            <span class="score-value timer-value" id="timerDisplay">0:00</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="newGameBtn" aria-label="New game">New Game</button>
+        <button class="btn btn-icon" id="soundBtn" aria-label="Sound" title="Sound">
+          <img src="images/icons/sound-on.svg" class="btn-icon-img sound-icon-on" width="20" height="20" alt="" aria-hidden="true">
+          <img src="images/icons/sound-off.svg" class="btn-icon-img sound-icon-off" width="20" height="20" alt="" aria-hidden="true" hidden>
+        </button>
+        <button class="btn btn-icon" id="musicBtn" aria-label="Music" title="Music">
+          <img src="images/icons/music-off.svg" class="btn-icon-img music-icon-on" width="20" height="20" alt="" aria-hidden="true">
+          <img src="images/icons/music-on.svg" class="btn-icon-img music-icon-off" width="20" height="20" alt="" aria-hidden="true" hidden>
+        </button>
+      </div>
+
+      <div class="game-area">
+        <div class="board-wrapper">
+          <div class="game-board" id="gameBoard" role="grid" aria-label="Game board 8 by 8"></div>
+          <div class="combo-display" id="comboDisplay" aria-live="polite"></div>
+        </div>
+
+        <aside class="pieces-tray" id="piecesTray" aria-label="Next pieces">
+          <div class="tray-header">
+            <h2 class="tray-title">Pieces</h2>
+            <button class="btn-shuffle" id="shuffleBtn" aria-label="Shuffle pieces" title="Shuffle pieces">
+              <span class="icon-shuffle" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="pieces-list" id="piecesList"></div>
+        </aside>
+      </div>
+
+    </div>
+  </main>
+
+  <p class="book-footer__credit">Made by Liubomyr Kinash</p>
+
+  <!-- Music prompt on start -->
+  <div class="overlay overlay-prompt" id="musicPromptOverlay" hidden>
+    <div class="modal music-prompt-modal" role="dialog" aria-labelledby="musicPromptTitle" aria-modal="true">
+      <img src="images/squidward-clarinet.avif" class="music-prompt-image" alt="" aria-hidden="true">
+      <h2 class="modal-title" id="musicPromptTitle">Welcome!</h2>
+      <p class="music-prompt-text">Would you like background music?</p>
+      <div class="music-prompt-buttons">
+        <button class="btn btn-primary btn-large" id="musicYesBtn" aria-label="Yes, play music">Yes, play music</button>
+        <button class="btn btn-secondary btn-large" id="musicNoBtn" aria-label="No thanks">No thanks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time's up -->
+  <div class="overlay" id="timeUpOverlay" hidden>
+    <div class="modal time-up-modal" role="dialog" aria-labelledby="timeUpTitle" aria-modal="true">
+      <img src="images/sandy-sad.avif" class="time-up-image" alt="" aria-hidden="true">
+      <h2 class="modal-title" id="timeUpTitle">You Lost!</h2>
+      <p class="time-up-text">Time's up!</p>
+      <p class="modal-score">Score: <strong id="timeUpScore">0</strong></p>
+      <button class="btn btn-primary btn-large" id="timeUpRestartBtn" aria-label="Restart game">Restart Game</button>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div class="overlay" id="gameOverOverlay" hidden>
+    <div class="modal game-over-modal" role="dialog" aria-labelledby="gameOverTitle" aria-modal="true">
+      <img src="images/mr_krabs-angry.avif" class="game-over-image" alt="" aria-hidden="true">
+      <h2 class="modal-title" id="gameOverTitle">Game Over!</h2>
+      <div class="modal-scores">
+        <p class="modal-score">Score: <strong id="finalScore">0</strong></p>
+        <p class="modal-score">Best: <strong id="finalBestScore">0</strong></p>
+        <p class="modal-score">Time: <strong id="finalTime">0:00</strong></p>
+      </div>
+      <button class="btn btn-primary btn-large" id="playAgainBtn" aria-label="Play again">Play Again</button>
+    </div>
+  </div>
+
+  <div class="drag-ghost" id="dragGhost" hidden aria-hidden="true"></div>
+
+  <audio id="bgMusic" src="sounds/bg-music.mp3" loop preload="auto" aria-hidden="true"></audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
